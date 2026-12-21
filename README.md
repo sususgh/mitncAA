@@ -83,6 +83,10 @@ Disallow: /
 - **Third-party & upstream code:** Only apply `MITNC-1.0` to work where you hold copyright or have permission to relicense. Never strip upstream MIT, Apache-2.0, BSD, or GPL notices from third-party dependencies or forks.
 - **Not legal advice:** `MITNC-1.0` is provided as-is without legal representation. Consult qualified counsel if you require formal legal advice for your jurisdiction.
 
+## Scientific and Cryptographic Protection
+
+See [Scientific and Cryptographic Protection Extension](docs/SCIENTIFIC-CRYPTOGRAPHIC-PROTECTION.md) for the proposed post-quantum cryptography profile, Bagua research-module boundaries, key-management guidance, and defensive license-integrity controls. This supplementary specification does not modify the license grant by itself.
+
 ## License
 
 This repository itself is licensed under [`MITNC-1.0`](LICENSE).
