@@ -53,3 +53,14 @@ All licensees receive the same license terms, schema, verification rules, and ba
 ### What "unique" means
 
 CSPRNG-generated identifiers and keys have an astronomically low collision probability, not a mathematical guarantee of never colliding. Enforce uniqueness at the registry and retry on collision. A unique certificate ID is not itself a cryptographic key. Production key generation must use a reviewed implementation of the selected standard and a protected key store.
+
+## Reference issuance registry and lifecycle API
+
+The following reference implementation uses only Python's standard library. It provides CSPRNG identifiers, collision checks, a SQLite uniqueness registry, per-subject certificate lifecycle, and issuer-separated signing-provider interfaces. It deliberately does not pretend to implement ML-DSA: production signing must be supplied by a reviewed FIPS 204 provider and hardware-backed key custody.
+
+- Generate opaque IDs and key material references using `secrets` (OS CSPRNG).
+- Never store private keys in SQLite; store only provider key handles and public-key fingerprints.
+- Enforce unique certificate IDs, key IDs, and public-key fingerprints in SQLite.
+- On collision, reject and regenerate; database constraints are the final concurrency-safe guard.
+- Revoke only the specified certificate. Reissue creates a new certificate ID and new provider key.
+- The issuer signs canonical manifests; user key proof uses fresh nonces and a provider-backed signature verifier.
