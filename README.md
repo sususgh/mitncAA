@@ -77,6 +77,10 @@ User-agent: anthropic-ai
 Disallow: /
 ```
 
+## Security Guidance
+
+See [Image Resource Integrity and Malicious URL Protection](docs/IMAGE-RESOURCE-SECURITY.md) for defensive controls covering avatars, image URLs, SVG, remote resources, SSRF, safe decoding, and build-time review.
+
 ## Important Notes
 
 - **Source-available, not OSI Open Source or FSF Free Software:** Because the [Open Source Definition](https://opensource.org/osd) forbids restrictions targeting specific persons or organizations (OSD §5), `MITNC-1.0` is a **source-available** license derived from MIT. GitHub will display it as `Other` / custom license.
