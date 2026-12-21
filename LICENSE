@@ -78,7 +78,47 @@ is furnished to do so, subject to the following conditions:
        is granted to any Excluded Party to the maximum extent permitted by
        law, and all remaining provisions remain in full effect.
 
-3. DISCLAIMER.
+3. SCIENTIFIC INTEGRITY, ANTI-TAMPERING, AND RESOURCE SECURITY.
+   To the extent the relevant rights are held by the applicable
+   copyright holder and permitted by applicable law, licensees must not
+   intentionally introduce malicious code, hidden executable payloads,
+   credential theft, unauthorized access mechanisms, or deceptive
+   resource references into the Work; nor may they intentionally
+   falsify provenance, remove required copyright notices, or
+   misrepresent modified files as verified upstream releases.
+
+   Image URLs, avatars, icons, remote media, and other externally
+   referenced resources are untrusted input unless independently
+   verified. Implementations that retrieve or render such resources
+   must use proportionate safeguards, including URL and scheme
+   validation, appropriate domain restrictions, redirect controls,
+   content-type and file-signature checks, safe decoding, resource
+   limits, and isolation of parsers and converters. File extensions,
+   hostnames, and HTTP Content-Type headers alone do not establish
+   that a resource is safe.
+
+   Image resources must be treated as data, not as scripts, commands,
+   installers, dynamic libraries, or executable modules. Untrusted SVG
+   and other active-content formats must be rejected, sanitized, or
+   converted in an appropriately isolated environment before display.
+   Systems fetching remote resources must defend against server-side
+   request forgery and must not permit untrusted URLs to reach loopback,
+   private, link-local, or other restricted network destinations.
+
+   Rights holders and authorized maintainers may use proportionate,
+   non-destructive defensive controls, including signed releases,
+   cryptographic hashes, provenance manifests, access restrictions,
+   credential revocation, integrity monitoring, quarantine, logging,
+   and lawful evidence preservation. Suspected violations may be
+   referred to appropriate legal or platform processes.
+
+   Nothing in this section authorizes malware, sabotage, unauthorized
+   access, destruction of data, interference with third-party systems,
+   or execution of a payload against any person, device, model, or
+   service. Security controls must fail safely and preserve user data
+   wherever reasonably possible.
+
+4. DISCLAIMER.
    THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
    OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
