@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sususgh/mitncAA/blob/main/schemas/ucc-certificate.schema.json",
+  "title": "MITNC-AA UCC Certificate Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "certificate_id", "subject_id", "key_id", "issuer_key_id", "authorization_scope", "issued_at", "status", "signature_profile"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0"},
+    "certificate_id": {"type": "string", "format": "uuid"},
+    "subject_id": {"type": "string", "minLength": 1},
+    "key_id": {"type": "string", "minLength": 16},
+    "issuer_key_id": {"type": "string", "minLength": 16},
+    "authorization_scope": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "issued_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": ["string", "null"], "format": "date-time"},
+    "status": {"type": "string", "enum": ["active", "revoked", "superseded", "expired"]},
+    "revocation_reason": {"type": ["string", "null"]},
+    "replaces_certificate_id": {"type": ["string", "null"], "format": "uuid"},
+    "signature_profile": {"type": "string", "const": "ML-DSA-65"},
+    "calendar_profile": {"type": ["string", "null"]},
+    "calendar_context_sha384": {"type": ["string", "null"], "pattern": "^[0-9a-f]{96}$"}
+  }
+}
