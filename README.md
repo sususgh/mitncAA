@@ -77,6 +77,37 @@ User-agent: anthropic-ai
 Disallow: /
 ```
 
+## MITNC-AA UCC — Unique Cryptographic Certificate
+
+> **Prototype status:** architecture specification and deterministic calendar-context helper are provided for review. Production certificate issuance, ML-DSA signing, ML-KEM key establishment, revocation service, and independent security certification are **not yet implemented**.
+
+| Capability | Status |
+|---|---|
+| Unique certificate ID and signed-manifest design | Specified |
+| UTC+08:00 normalization | Reference helper |
+| Lunar date, ganzhi, traditional hour | Explicit input; conversion engine pending |
+| Bagua context mapping | Versioned fields; authoritative mapping pending |
+| Calendar version lock and reproducibility digest | Reference helper |
+| Pi⁴ public parameter | Included as public constant; not secret entropy |
+| ML-DSA-65 / ML-KEM-768 integration | Pending |
+| AES-256-GCM artifact encryption | Pending |
+| Revocation and protected key custody | Specification only |
+| Malware, dependency, and image URL scanning | CI integration pending |
+
+Bagua and Chinese calendar values provide reproducible public context. They are not secret keys, random entropy, or proof of identity. Authenticity must come from standardized signatures and protected issuer keys.
+
+- [UCC certificate architecture](docs/UCC-CERTIFICATE-SPEC.md)
+- [Calendar-context reference helper](reference/calendar_context.py)
+- [Reference tests](tests/test_calendar_context.py)
+- [Image resource security](docs/IMAGE-RESOURCE-SECURITY.md)
+
+Run tests with: python -m unittest discover -s tests
+
+
+### Per-user certificate isolation
+
+Every licensee receives the same license terms and verification standard, but a distinct certificate ID and independently generated key pair. Private keys are never shared. Each certificate can be revoked, renewed, and reissued independently; compromise of one user's key must not affect other users. See the [per-user isolation requirements](docs/UCC-CERTIFICATE-SPEC.md#per-person-certificate-and-key-isolation-mandatory).
+
 ## Important Notes
 
 - **Source-available, not OSI Open Source or FSF Free Software:** Because the [Open Source Definition](https://opensource.org/osd) forbids restrictions targeting specific persons or organizations (OSD §5), `MITNC-1.0` is a **source-available** license derived from MIT. GitHub will display it as `Other` / custom license.
