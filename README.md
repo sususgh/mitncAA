@@ -103,6 +103,11 @@ Bagua and Chinese calendar values provide reproducible public context. They are 
 
 Run tests with: python -m unittest discover -s tests
 
+
+### Per-user certificate isolation
+
+Every licensee receives the same license terms and verification standard, but a distinct certificate ID and independently generated key pair. Private keys are never shared. Each certificate can be revoked, renewed, and reissued independently; compromise of one user's key must not affect other users. See the [per-user isolation requirements](docs/UCC-CERTIFICATE-SPEC.md#per-person-certificate-and-key-isolation-mandatory).
+
 ## Important Notes
 
 - **Source-available, not OSI Open Source or FSF Free Software:** Because the [Open Source Definition](https://opensource.org/osd) forbids restrictions targeting specific persons or organizations (OSD §5), `MITNC-1.0` is a **source-available** license derived from MIT. GitHub will display it as `Other` / custom license.
