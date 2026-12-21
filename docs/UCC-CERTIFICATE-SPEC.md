@@ -31,3 +31,25 @@ The research module fails closed unless issuer signature, expiry, revocation, pr
 ## Limitations
 
 This is a custom source-available license project, not an OSI-approved open-source license. License clauses do not technically prevent copying or guarantee enforceability. Public Git history cannot be made secret by a license. No certificate is literally unbreakable; security depends on implementation, key custody, operations, and independent review.
+
+## Per-person certificate and key isolation (mandatory)
+
+All licensees receive the same license terms, schema, verification rules, and baseline entitlement model. Each licensee receives a distinct certificate instance and independently generated key pair. The license text is shared; certificate identity and private key material are not.
+
+1. **One person, one certificate identity.** Generate a random certificate ID and key ID using an operating-system CSPRNG. Enforce uniqueness with a database unique constraint and collision check. Bind the certificate to a stable subject/principal identifier and an explicit authorization scope. Do not derive identifiers or secret keys from names, timestamps, lunar dates, Bagua values, or pi.
+2. **Cryptographic isolation.** Generate each subject's signing/proof key pair independently through an approved cryptographic provider (production profile: ML-DSA-65, FIPS 204). Never clone, share, or reuse private keys between subjects. Store private keys in the subject's secure keystore or an authorized HSM; never commit them to Git or place them in public certificate manifests. A compromise of one subject key must not expose another subject's key or invalidate unrelated certificates.
+3. **Independent lifecycle.** Revoke, renew, rotate, and reissue each certificate independently. Revocation of one certificate must not revoke other certificates. Keep an append-only audit event with actor, reason, timestamp, certificate ID, and replacement reference; do not log secret key material.
+4. **Common issuer trust.** The issuer's signing key is separate from all subject keys. The issuer signs each certificate manifest. A user proves possession of their own private key with a fresh nonce challenge-response; a certificate file or timestamp alone is not proof of possession.
+5. **Equal terms, explicit scopes.** The shared license defines common terms; individual certificates may carry scoped entitlements, but differences must be explicit, signed, and auditable. Never silently change the license terms per person.
+
+### Required registry invariants
+
+- `UNIQUE(certificate_id)` and `UNIQUE(subject_id, active_certificate_slot)` (or an equivalent transactional policy).
+- A private key reference belongs to exactly one subject and one key version.
+- Revocation is per certificate/key ID and does not cascade to unrelated subjects.
+- Renewal creates a new certificate ID and a new key pair by default; old records remain verifiable and show their revocation/supersession state.
+- Certificate issuance fails closed if the CSPRNG, uniqueness check, key provider, signing operation, or audit write fails.
+
+### What "unique" means
+
+CSPRNG-generated identifiers and keys have an astronomically low collision probability, not a mathematical guarantee of never colliding. Enforce uniqueness at the registry and retry on collision. A unique certificate ID is not itself a cryptographic key. Production key generation must use a reviewed implementation of the selected standard and a protected key store.
