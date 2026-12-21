@@ -104,6 +104,20 @@ Bagua and Chinese calendar values provide reproducible public context. They are 
 Run tests with: python -m unittest discover -s tests
 
 
+
+### UCC issuance and revocation engine — reference implementation
+
+| Feature | Status |
+|---|---|
+| OS CSPRNG-backed certificate IDs and key IDs | Implemented in reference registry |
+| Unique DB constraints and collision retry | Implemented |
+| Per-user key handles and public-key fingerprints | Provider interface implemented |
+| Independent certificate revocation and audit events | Implemented |
+| Actual ML-DSA-65 key generation/signing | Requires audited provider/HSM integration |
+| Production CA, authorization API and key custody | Not yet production-ready |
+
+Run reference tests: `python -m unittest discover -s tests`. The test provider is a stub and must never be used in production.
+
 ### Per-user certificate isolation
 
 Every licensee receives the same license terms and verification standard, but a distinct certificate ID and independently generated key pair. Private keys are never shared. Each certificate can be revoked, renewed, and reissued independently; compromise of one user's key must not affect other users. See the [per-user isolation requirements](docs/UCC-CERTIFICATE-SPEC.md#per-person-certificate-and-key-isolation-mandatory).
